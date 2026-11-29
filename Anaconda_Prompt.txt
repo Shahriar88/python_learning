@@ -133,18 +133,36 @@ pip install numba
 
 
 
-*******************************************************************************
-# Clone Environment Copy Enviroment__________________________________________
-# from the working env
+# ============================================================
+# Clone, Copy, and Reproduce Conda Environment
+# ============================================================
+
+# 1. Export the working environment
 conda activate rf
 conda env export --no-builds > rf.yml
 
-# Same PC
+# 2. Clone environment on the same machine
 conda create --name new_env --clone old_env
 
-# on the new machine/env
+# 3. Recreate environment on another machine
 conda env create -f rf.yml -n rf_NEW
-#----Good----
+conda activate rf_NEW
+
+# 4. Export installed Python packages
+pip freeze > requirements.txt
+
+# 5. Install packages from requirements.txt
+pip install -r requirements.txt
+
+# 6. Export only explicitly requested Conda packages
+conda env export --from-history > rf_minimal.yml
+
+# 7. Check for dependency conflicts
+pip check
+
+# 8. Verify installed packages
+conda list
+pip list
 
 
 
