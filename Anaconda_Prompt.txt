@@ -1907,6 +1907,48 @@ dir E:\EFI\BOOT\BOOTX64.EFI
 
 
 
+#==============================================================
+#==============================================================
+# PC Folder as a Python HTTP Server (LAN Access)
+#==============================================================
+#==============================================================
+
+# Method 1: Directly share a specific folder
+python -m http.server 8000 --bind 0.0.0.0 --directory "D:\Shared"
+
+# OR
+
+# Method 2: Navigate to the folder first (Windows CMD)
+cd /d "D:\Shared"
+python -m http.server 8000 --bind 0.0.0.0
+
+# Find the host PC's IPv4 address
+ipconfig
+
+# Access from another device using a web browser
+http://192.168.1.105:8000/
+
+# Stream a movie using VLC (Open Network Stream)
+http://192.168.1.105:8000/movie.mp4
+
+# Stop the server
+Ctrl + C
+
+# Notes:
+# - Replace the example IP address with the host PC's IPv4 address.
+# - Connect all devices to the same LAN or Wi-Fi network.
+# - Allow Python through Windows Firewall (Private networks).
+# - Keep the host PC powered on and awake.
+# - No internet connection is required.
+# - Original video quality is preserved.
+# - Video seeking may be limited (no HTTP byte-range support).
+# - No password protection or authentication by default.
+# - Do not expose port 8000 to the public internet.
+#==============================================================
+# END PC Folder as a Python HTTP Server (LAN Access)
+#==============================================================
+
+
 
 
 
