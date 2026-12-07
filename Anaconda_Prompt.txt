@@ -1916,6 +1916,12 @@ dir E:\EFI\BOOT\BOOTX64.EFI
 # PC Folder as a Python HTTP Server (LAN Access)
 
 
+# Change Wi-Fi to Public
+Set-NetConnectionProfile -InterfaceIndex 15 -NetworkCategory Public
+# Change Wi-Fi to Private
+Set-NetConnectionProfile -InterfaceIndex 15 -NetworkCategory Private
+
+
 # Check your network profile
 powershell -Command "Get-NetConnectionProfile"
 
