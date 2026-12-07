@@ -1913,25 +1913,38 @@ dir E:\EFI\BOOT\BOOTX64.EFI
 #==============================================================
 #==============================================================
 
-# Method 1: Directly share a specific folder
-python -m http.server 8000 --bind 0.0.0.0 --directory "D:\Shared"
+# PC Folder as a Python HTTP Server (LAN Access)
+
+# Allow port 8000 through Windows Firewall
+netsh advfirewall firewall add rule name="Python HTTP Server 8000" dir=in action=allow protocol=TCP localport=8000 profile=private
+
+# Method 1: Directly share a folder
+python -m http.server 8000 --bind 0.0.0.0 --directory "C:\Users\kec994\Desktop\Shahriar\DelMe"
 
 # OR
 
-# Method 2: Navigate to the folder first (Windows CMD)
-cd /d "D:\Shared"
+# Method 2: Navigate to the folder first
+cd /d "C:\Users\kec994\Desktop\Shahriar\DelMe"
 python -m http.server 8000 --bind 0.0.0.0
 
+# Expected server output
+Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+
+# Access from the same PC
+http://localhost:8000/
+or
+http://127.0.0.1:8000/
+
 # Find the host PC's IPv4 address
+# Run in a separate CMD window
 ipconfig
 
-# Access from another device using a web browser
+# Access from another device over LAN
 http://192.168.1.105:8000/
 
-# Stream a movie using VLC (Open Network Stream)
-http://192.168.1.105:8000/movie.mp4
+# Replace 192.168.1.105 with the actual IPv4 address.
 
-# Stop the server
+# Stop the HTTP server
 Ctrl + C
 
 # Notes:
