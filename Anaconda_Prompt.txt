@@ -1916,7 +1916,28 @@ dir E:\EFI\BOOT\BOOTX64.EFI
 # PC Folder as a Python HTTP Server (LAN Access)
 
 # Allow port 8000 through Windows Firewall
+# Remove Firewall (not required for connection)
+netsh advfirewall firewall delete rule name="Python HTTP Server 8000"
+# Open CMD as Administrator and run:
 netsh advfirewall firewall add rule name="Python HTTP Server 8000" dir=in action=allow protocol=TCP localport=8000 profile=private
+
+
+# Verify that the HTTP server is listening on port 8000
+netstat -ano | findstr :8000
+
+# Expected output:
+TCP    0.0.0.0:8000    0.0.0.0:0    LISTENING    <PID>
+
+# Verify the firewall rule
+netsh advfirewall firewall show rule name="Python HTTP Server 8000"
+
+# Check the current network profile (PowerShell)
+Get-NetConnectionProfile
+
+# Ensure NetworkCategory is Private on your trusted LAN.
+
+
+#=============
 
 # Method 1: Directly share a folder
 python -m http.server 8000 --bind 0.0.0.0 --directory "C:\Users\kec994\Desktop\Shahriar\DelMe"
