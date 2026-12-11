@@ -1,0 +1,14 @@
+===============================
+Springer_to_Elsevier_Overleaf:
+===============================
+
+\RenewDocumentEnvironment{figure*}{O{}}
+  {\figure[pos=!htbp]}
+  {\endfigure}
+
+\RenewDocumentEnvironment{table*}{O{}}
+  {\table[pos=!htbp]}
+  {\endtable}
+
+  
+\begin{document}
