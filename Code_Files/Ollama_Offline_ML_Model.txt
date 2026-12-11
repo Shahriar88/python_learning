@@ -302,3 +302,64 @@ nvidia-smi -l 1
 
 # Get Nvidia Mem Details
 nvidia-smi --query-gpu=name,driver_version,memory.total,memory.used,memory.free --format=csv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ============================================================
+# Part: Install Open WebUI
+# ============================================================
+
+# Step 1: Create a Conda environment
+conda create -n openwebui python=3.11 -y
+conda activate openwebui
+
+# Step 2: Install Open WebUI
+python -m pip install --upgrade pip
+python -m pip install open-webui
+
+# Step 3: Configure storage on your D drive
+
+# On PowerShell =================
+mkdir "D:\Shahriar\AI_Models\OpenWebUI"
+# Set the environment variables:
+$env:DATA_DIR = "D:\Shahriar\AI_Models\OpenWebUI"
+$env:OLLAMA_BASE_URL = "http://localhost:11434"
+
+# Save these settings permanently:
+[Environment]::SetEnvironmentVariable("DATA_DIR", "D:\Shahriar\AI_Models\OpenWebUI", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_BASE_URL", "http://localhost:11434", "User")
+
+# On Anaconda Prompt =============
+set "DATA_DIR=D:\Shahriar\AI_Models\OpenWebUI"
+set "OLLAMA_BASE_URL=http://localhost:11434"
+
+setx DATA_DIR "D:\Shahriar\AI_Models\OpenWebUI"
+setx OLLAMA_BASE_URL "http://localhost:11434"
+
+echo %DATA_DIR%
+echo %OLLAMA_BASE_URL%
+
+# Step 4: Verify that Ollama is running
+ollama list
+Invoke-RestMethod http://localhost:11434/api/tags
+** If Ollama is not running, open it from the Windows Start menu.
+
+# Step 5: Start Open WebUI
+conda activate openwebui
+open-webui serve --host 127.0.0.1 --port 8080
+
+# Step 6: Start on internet browser
+http://localhost:8080/?
