@@ -200,6 +200,46 @@ ollama run qwen2.5-coder:32b
 
 # Enter /bye to exit the interactive session.
 
+# ============================================================
+# Step 6.1: Run a downloaded model using Ollama Desktop (GUI)
+# ============================================================
+
+# 1. Press the Windows key on your keyboard.
+# 2. Type "Ollama" in the Windows search bar.
+# 3. Click the Ollama application to open it.
+# 4. Click the sidebar icon in the upper-left corner.
+# 5. Select "New Chat" from the sidebar.
+# 6. Open the model selection dropdown.
+# 7. Select a locally downloaded model, for example:
+#       qwen2.5-coder:32b
+#       gemma3:27b
+#       deepseek-r1:32b
+# 8. Enter your prompt in the message input box.
+# 9. Press Enter or click the Send button.
+# 10. Use the model selection dropdown to switch between models.
+
+# Notes:
+# - No additional GUI installation is required.
+# - Previously downloaded models do not need to be downloaded again.
+# - Internet access is not required for local model inference.
+# - The GUI uses the existing Ollama server and model directory.
+# - Use a multimodal model for image and screenshot analysis.
+# - Qwen2.5-Coder is a text-only model.
+# - Run one large model at a time to minimize GPU memory usage.
+# - Menu names may vary depending on the Ollama version.
+
+# Verify available models if they do not appear in the GUI.
+ollama list
+
+# Verify the configured model storage directory.
+echo $env:OLLAMA_MODELS
+
+# Verify that the local Ollama server is running.
+Invoke-RestMethod http://localhost:11434/api/tags
+
+# Monitor the currently loaded model and CPU/GPU allocation.
+ollama ps
+
 
 # ============================================================
 # Step 7: Monitor GPU utilization
