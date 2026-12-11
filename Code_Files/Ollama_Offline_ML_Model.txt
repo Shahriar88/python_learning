@@ -4,6 +4,8 @@
 
 winget install --id Ollama.Ollama -e
 
+# Update: winget upgrade --id Ollama.Ollama -e
+
 # Restart PowerShell after installation if ollama is not recognized.
 
 # Verify the Ollama installation
