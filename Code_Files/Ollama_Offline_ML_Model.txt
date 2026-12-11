@@ -102,7 +102,7 @@ ollama pull deepseek-r1:8b     # 8B parameters
 ollama pull gemma2:9b          # 9B parameters
 ollama pull gemma2:27b         # 27B parameters
 ollama pull gemma3:12b         # 12B parameters
-ollama pull gemma3:27b         # 27B parameters
+ollama pull gemma3:27b         # 27B parameters **********
 
 # ---------------- Meta Llama --------------------------------
 
@@ -186,7 +186,7 @@ ollama pull qwen3.5:9b
 # ---------------- Qwen 3 Vision-Language ---------------------
 
 # 32B parameters | Approx. 21 GB
-# Scientific images, equations, tables, graphs, and screenshots.
+# Scientific images, equations, tables, graphs, and screenshots. **********
 ollama pull qwen3-vl:32b
 
 # 30B parameters (MoE) | Approx. 20 GB
@@ -201,7 +201,7 @@ ollama pull qwen3-vl:8b
 # ---------------- Google Gemma ------------------------------
 
 # 27B parameters | Approx. 17 GB
-# Scientific writing, image analysis, and general reasoning.
+# Scientific writing, image analysis, and general reasoning. ***************
 ollama pull gemma3:27b
 
 # 12B parameters | Approx. 8.2 GB
