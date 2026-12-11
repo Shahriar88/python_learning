@@ -363,3 +363,88 @@ open-webui serve --host 127.0.0.1 --port 8080
 
 # Step 6: Start on internet browser
 http://localhost:8080/?
+
+
+
+
+
+
+
+
+
+# ============================================================
+# Configure Models Without Native Tool Calling
+# ============================================================
+
+# Some models, such as gemma3:27b, do not support native
+# function calling and may produce the following error:
+
+# registry.ollama.ai/library/gemma3:27b does not support tools
+
+# ---------------- Update Function Calling -------------------
+
+# 1. Open Open WebUI at http://localhost:8080.
+# 2. Click the profile icon in the bottom-left corner.
+# 3. Select Admin Panel.
+# 4. Navigate to Settings -> Models.
+# 5. Locate gemma3:27b.
+# 6. Click the pencil icon to edit the model.
+# 7. Click Advanced Params.
+# 8. Locate Function Calling.
+# 9. Change Function Calling from Native to Legacy.
+# 10. Close the Advanced Params menu.
+
+# ---------------- Configure Builtin Tools -------------------
+
+# 1. Scroll down to Builtin Tools.
+# 2. Click Builtin Tools to expand the settings.
+# 3. Disable all built-in tools for this model.
+
+# ---------------- Configure Model Features ------------------
+
+# 1. Click Features.
+# 2. Enable the following features:
+#       Vision
+#       File Upload
+#       Preload files
+
+# 3. Disable the following features if not required:
+#       Web Search
+#       Image Generation
+#       Code Interpreter
+
+# ---------------- Save and Test -----------------------------
+
+# 1. Scroll to the bottom of the model configuration page.
+# 2. Save the updated configuration.
+# 3. Start a new chat.
+# 4. Select gemma3:27b.
+# 5. Send a test message.
+# 6. Upload a PDF or image to verify document processing.
+
+# ---------------- Verify Model Capabilities -----------------
+
+ollama show gemma3:27b
+ollama show qwen3.5:27b
+ollama show qwen3-vl:32b
+ollama show qwen2.5-coder:32b
+
+# Models supporting native function calling list "tools"
+# under the Capabilities section.
+
+# ---------------- Important Notes ---------------------------
+
+# Apply the Legacy configuration only to models that do not
+# support native tool calling.
+
+# Keep Native function calling for compatible models when
+# tool execution is required.
+
+# Disabling built-in tools does not prevent normal text
+# generation, LaTeX writing, or image analysis.
+
+# Keep File Upload and Preload files enabled for PDF analysis.
+
+# No model reinstallation or additional download is required.
+
+# Menu names may vary depending on the Open WebUI version.
