@@ -165,6 +165,50 @@ ollama pull codellama:13b
 ollama pull codellama:34b
 
 
+
+# ============================================================
+# Multimodal Models for Scientific Research
+# GPU: NVIDIA GeForce RTX 3090 (24 GB VRAM)
+# ============================================================
+
+# ---------------- Qwen 3.5 ----------------------------------
+
+# 27B parameters | Approx. 17-20 GB
+# Journal writing, literature review, LaTeX, mathematics,
+# programming, document analysis, and image understanding.
+ollama pull qwen3.5:27b
+
+# 9B parameters | Approx. 6.6-7.6 GB
+# Long document analysis with lower GPU memory consumption.
+ollama pull qwen3.5:9b
+
+
+# ---------------- Qwen 3 Vision-Language ---------------------
+
+# 32B parameters | Approx. 21 GB
+# Scientific images, equations, tables, graphs, and screenshots.
+ollama pull qwen3-vl:32b
+
+# 30B parameters (MoE) | Approx. 20 GB
+# Multimodal reasoning and document understanding.
+ollama pull qwen3-vl:30b
+
+# 8B parameters | Approx. 6.2 GB
+# Lightweight image and document analysis.
+ollama pull qwen3-vl:8b
+
+
+# ---------------- Google Gemma ------------------------------
+
+# 27B parameters | Approx. 17 GB
+# Scientific writing, image analysis, and general reasoning.
+ollama pull gemma3:27b
+
+# 12B parameters | Approx. 8.2 GB
+# Document analysis and image understanding.
+ollama pull gemma3:12b
+
+
 # ============================================================
 # Step 4.3: Verify Downloaded Models
 # ============================================================
