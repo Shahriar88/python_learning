@@ -490,3 +490,7 @@ Advanced Params: num_ctx 128000
 
 # Nvidia Utilization
 nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.used,memory.free,temperature.gpu --format=csv -l 1
+
+ollama ps
+NAME           ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL
+qwen3.5:27b    64ae5b1d651f    18 GB    100% GPU     32768      llamacpp    4 minutes from now
