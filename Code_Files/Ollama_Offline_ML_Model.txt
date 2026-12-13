@@ -450,3 +450,34 @@ ollama show qwen2.5-coder:32b
 # No model reinstallation or additional download is required.
 
 # Menu names may vary depending on the Open WebUI version.
+
+
+
+
+
+
+
+
+
+
+#===========================================
+# Permanently configure Ollama on Windows
+#===========================================
+
+# Open PowerShell and execute:
+# Keep the model loaded indefinitely
+[Environment]::SetEnvironmentVariable("OLLAMA_KEEP_ALIVE", "-1", "User")
+
+# Allow only one loaded model at a time
+[Environment]::SetEnvironmentVariable("OLLAMA_MAX_LOADED_MODELS", "1", "User")
+
+# Process one request at a time to minimize VRAM usage
+[Environment]::SetEnvironmentVariable("OLLAMA_NUM_PARALLEL", "1", "User")
+
+
+
+
+# Anaconda Prompt (CMD)
+setx OLLAMA_KEEP_ALIVE "-1"
+setx OLLAMA_MAX_LOADED_MODELS "1"
+setx OLLAMA_NUM_PARALLEL "1"
