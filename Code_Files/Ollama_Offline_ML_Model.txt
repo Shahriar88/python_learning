@@ -486,4 +486,4 @@ setx OLLAMA_NUM_PARALLEL "1"
 
 
 # Set Context Size =============
-Advanced Params: num_ctx
+Advanced Params: num_ctx 128000
