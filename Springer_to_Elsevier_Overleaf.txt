@@ -2,6 +2,10 @@
 Springer_to_Elsevier_Overleaf:
 ===============================
 
+Files: cas-sc.cls, cas-common.sty
+
+Code: ==============
+
 \RenewDocumentEnvironment{figure*}{O{}}
   {\figure[pos=!htbp]}
   {\endfigure}
