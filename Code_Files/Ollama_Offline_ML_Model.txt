@@ -481,3 +481,9 @@ ollama show qwen2.5-coder:32b
 setx OLLAMA_KEEP_ALIVE "-1"
 setx OLLAMA_MAX_LOADED_MODELS "1"
 setx OLLAMA_NUM_PARALLEL "1"
+
+
+
+
+# Set Context Size =============
+Advanced Params: num_ctx
