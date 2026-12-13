@@ -538,6 +538,249 @@ setx OLLAMA_NUM_PARALLEL "1"
 # being displayed in the interface.
 # Recommended: Default.
 
+
+REM ============================================================
+REM Open Terminal Setup: Open WebUI + Ollama on Windows
+REM ============================================================
+
+REM Open Terminal allows local LLMs to access actual project
+REM directories, read/write files, and execute shell commands.
+
+
+REM ============================================================
+REM Step 1: Install Open Terminal
+REM ============================================================
+
+REM Open Anaconda Prompt.
+
+conda create -n openterminal python=3.12 -y
+conda activate openterminal
+
+pip install open-terminal
+
+REM Verify installation.
+
+open-terminal --help
+
+
+REM ============================================================
+REM Step 2: Configure Project Directory and Start Open Terminal
+REM ============================================================
+
+conda activate openterminal
+
+REM Replace the following path with your project directory.
+
+cd /d "D:\Your_Project_Folder"
+
+set "OPEN_TERMINAL_START_DIR=%CD%"
+set "OPEN_TERMINAL_API_KEY=YOUR_PRIVATE_KEY"
+
+open-terminal run --host 127.0.0.1 --port 8000
+
+REM Replace YOUR_PRIVATE_KEY with a strong private key.
+REM Keep this terminal running.
+REM This authentication is local and does not require a paid API.
+
+
+REM ============================================================
+REM Step 3: Verify Open Terminal Connection
+REM ============================================================
+
+REM Open another CMD or Anaconda Prompt window.
+REM Use the same API key configured in Step 2.
+
+curl -H "Authorization: Bearer YOUR_PRIVATE_KEY" http://127.0.0.1:8000/files/cwd
+
+REM Verify that the returned working directory is correct.
+REM API documentation: http://127.0.0.1:8000/docs
+
+
+REM ============================================================
+REM Step 4: Start Open WebUI
+REM ============================================================
+
+REM Keep Ollama Desktop running.
+REM Open a separate Anaconda Prompt.
+
+conda activate openwebui
+
+REM Replace DATA_DIR with your Open WebUI storage directory.
+REM Use your existing DATA_DIR if already configured.
+
+set "DATA_DIR=D:\AI_Models\OpenWebUI"
+set "OLLAMA_BASE_URL=http://127.0.0.1:11434"
+
+open-webui serve --host 127.0.0.1 --port 8080
+
+REM Open http://127.0.0.1:8080 in your browser.
+REM No need to cd into the project directory for Open WebUI.
+
+
+REM ============================================================
+REM Step 5: Connect Open Terminal to Open WebUI
+REM ============================================================
+
+REM Navigate to:
+REM Settings -> Integrations -> Machines -> Add Machine
+
+REM Parameter                    Value
+REM ------------------------------------------------------------
+REM Type                         Remote
+REM Name                         My Machine
+REM URL                          http://127.0.0.1:8000
+REM Authentication               Bearer
+REM API Key                      YOUR_PRIVATE_KEY
+REM Chat Uploads                 Filesystem
+REM Working Directory Context    ON
+REM User Shell Tools             Automatic
+REM Forward Cookies              OFF
+REM Access                       Private
+REM ------------------------------------------------------------
+
+REM Save the connection.
+
+REM Use Remote if Local (Experimental) fails on native Windows.
+REM Remote can still operate entirely on the local computer.
+
+
+REM ============================================================
+REM Step 6: Configure the Model
+REM ============================================================
+
+REM Navigate to:
+REM Workspace -> Models -> Select Model -> Edit
+
+REM Recommended models with native tool-calling support:
+REM qwen3.5:9b       Faster general-purpose tasks
+REM qwen3.5:27b      Complex research and coding tasks
+
+REM Advanced Params:
+REM ------------------------------------------------------------
+REM Function Calling             Native
+REM Stream Chat Response         Enabled
+REM num_ctx (Ollama)             65536, if memory permits
+REM keep_alive (Ollama)          -1
+REM num_gpu (Ollama)             Default
+REM ------------------------------------------------------------
+
+REM Features:
+REM ------------------------------------------------------------
+REM Machine                      ON
+REM Builtin Tools                ON
+REM File Upload                  ON
+REM Vision                       ON, if supported
+REM Usage                        ON
+REM Status Updates               ON
+REM Code Interpreter             OFF
+REM Preload files                OFF for direct filesystem work
+REM ------------------------------------------------------------
+
+REM Save the model configuration.
+
+
+REM ============================================================
+REM Step 7: Access Project Files
+REM ============================================================
+
+REM 1. Start a new chat.
+REM 2. Select a compatible model.
+REM 3. Click the Machine/Cloud icon.
+REM 4. Select My Machine.
+REM 5. Open the file browser and select the project directory.
+REM 6. Ask the model to list and read project files.
+
+REM Use relative paths with forward slashes.
+
+REM Example:
+REM documents/README.txt
+REM scripts/main.py
+
+REM Do not use Pyodide for Windows filesystem operations.
+REM Verify actual tool results and file modifications.
+
+
+REM ============================================================
+REM Step 8: Recommended Project System Prompt
+REM ============================================================
+
+REM Use the connected Open Terminal machine.
+REM Use relative paths with forward slashes.
+REM Treat the working directory as the project root.
+REM Use Windows-compatible shell commands or Python.
+REM Do not use Pyodide for project filesystem operations.
+REM Verify file paths before reading or writing.
+REM Do not fabricate file contents or execution results.
+REM Modify only explicitly authorized files.
+
+
+REM ============================================================
+REM Step 9: Troubleshooting
+REM ============================================================
+
+REM 401 Unauthorized:
+REM Use the same API key in Open Terminal and Open WebUI.
+
+REM 404 File Not Found:
+REM Use relative paths and verify parent directories.
+
+REM /home/pyodide:
+REM Disable Code Interpreter and select My Machine.
+
+REM os.sysconf error:
+REM Use Remote instead of Local (Experimental).
+
+REM Connection Refused:
+REM Verify that all three servers are running.
+
+netstat -ano | findstr :11434
+netstat -ano | findstr :8080
+netstat -ano | findstr :8000
+
+
+REM ============================================================
+REM Step 10: Daily Usage
+REM ============================================================
+
+REM 1. Open Ollama Desktop.
+REM 2. Start Open Terminal using Step 2.
+REM 3. Start Open WebUI using Step 4.
+REM 4. Open http://127.0.0.1:8080.
+REM 5. Select the model and connected machine.
+
+REM No reinstallation is required.
+
+
+REM ============================================================
+REM Final Configuration
+REM ============================================================
+
+REM Application       Address            Purpose
+REM ------------------------------------------------------------
+REM Ollama            localhost:11434    LLM inference
+REM Open WebUI        localhost:8080     Chat interface
+REM Open Terminal     localhost:8000     Filesystem and execution
+REM ------------------------------------------------------------
+
+REM No MCP, MCPO, Docker, WSL or paid API is required
+REM for this local configuration.
+
+REM Keep the machine connection private.
+REM Do not share your actual API key.
+REM The starting directory is not a security sandbox.
+REM Test file modifications on a backup project.
+
+
+REM ============================================================
+REM Official Documentation
+REM ============================================================
+
+REM https://docs.openwebui.com/features/open-terminal/
+REM https://github.com/open-webui/open-terminal
+
+
+
+
 # ---------------- Verify Runtime Configuration --------------
 
 ollama ps
