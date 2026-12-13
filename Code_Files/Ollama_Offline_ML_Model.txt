@@ -487,3 +487,6 @@ setx OLLAMA_NUM_PARALLEL "1"
 
 # Set Context Size =============
 Advanced Params: num_ctx 128000
+
+# Nvidia Utilization
+nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.used,memory.free,temperature.gpu --format=csv -l 1
