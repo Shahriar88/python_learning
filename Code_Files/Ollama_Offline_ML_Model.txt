@@ -485,8 +485,82 @@ setx OLLAMA_NUM_PARALLEL "1"
 
 
 
-# Set Context Size =============
-Advanced Params: num_ctx 128000
+# ============================================================
+# Configure Ollama Model Parameters in Open WebUI
+# ============================================================
+
+# 1. Open Open WebUI at http://localhost:8080.
+# 2. Navigate to Workspace -> Models.
+# 3. Select the desired model (e.g., gemma3:27b).
+# 4. Click Edit -> Advanced Params.
+# 5. Click Add parameter (+) to add the required parameters.
+# 6. Configure the following values:
+#
+# Parameter                    Value
+# ------------------------------------------------------------
+# num_ctx (Ollama)              65536
+# keep_alive (Ollama)           -1
+# num_gpu (Ollama)              Default
+# Function Calling              Legacy
+# Stream Chat Response          Enabled
+# ------------------------------------------------------------
+#
+# 7. Save the model configuration.
+# 8. Start a new chat and test the model.
+
+# ---------------- Parameter Descriptions --------------------
+
+# num_ctx:
+# Maximum context window size in tokens.
+# 65536 = 64k tokens.
+# 131072 = 128k tokens.
+# Larger context windows require more GPU memory.
+
+# keep_alive:
+# -1 keeps the model loaded indefinitely unless another
+# request displaces it or Ollama is stopped.
+# Prevents unnecessary timeout-based model reloading.
+
+# num_gpu:
+# Controls the number of model layers offloaded to the GPU.
+# Default allows Ollama to determine GPU allocation.
+
+# Function Calling:
+# Legacy: For models without native tool calling (Gemma 3).
+# Native: For compatible models (Qwen3.5 and Qwen3-VL).
+
+# Stream Chat Response:
+# Enabled: Displays generated text incrementally.
+# Disabled: Displays the response after generation finishes.
+
+# Stream Delta Chunk Size:
+# Controls how generated response chunks are grouped before
+# being displayed in the interface.
+# Recommended: Default.
+
+# ---------------- Verify Runtime Configuration --------------
+
+ollama ps
+
+# Verify the following:
+# PROCESSOR : 100% GPU
+# CONTEXT   : 65536
+# UNTIL     : Forever
+
+# Monitor GPU utilization and memory usage.
+nvidia-smi -l 1
+
+# ---------------- Important Notes ---------------------------
+
+# Configure context length permanently in the model editor.
+# Avoid conflicting context settings in individual chats.
+# Changing context length may trigger model reloading.
+# Keep Alive does not prevent all runtime-related reloading.
+# Reduce context length if the model exceeds available VRAM.
+# The recommended context size must be verified for each model.
+
+
+
 
 # Nvidia Utilization
 nvidia-smi --query-gpu=utilization.gpu,utilization.memory,memory.used,memory.free,temperature.gpu --format=csv -l 1
